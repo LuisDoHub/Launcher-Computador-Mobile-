@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini PC Mobile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      user-select: none;
+    }body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.desktop {
+  transition: background 0.4s ease;
+}
+
+.desktop {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  position: relative;
+  overflow: hidden;
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover;
+  opacity: 0.35;
+}
+
+.icons {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon:active {
+  transform: scale(0.95);
+}
+
+.icon-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.icon span {
+  font-size: 12px;
+  text-shadow: 0 2px 5px black;
+}
+
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(15,23,42,0.75);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  z-index: 5;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.start-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#2563eb,#38bdf8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37,99,235,0.5);
+}
+
+.clock {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.window {
+  position: absolute;
+  width: 90%;
+  height: 70%;
+  top: 10%;
+  left: 5%;
+  background: rgba(15,23,42,0.95);
+  border-radius: 25px;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  z-index: 10;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  animation: openWindow 0.25s ease;
+}
+
+@keyframes openWindow {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.window-header {
+  height: 60px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: white;
+}
+
+.close-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.window-content {
+  scrollbar-width: none;
+}
+
+.window-content::-webkit-scrollbar {
+  display: none;
+}
+
+.window-content {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  color: white;
+}
+
+.browser-bar {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.browser-bar input {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.browser-bar button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+iframe {
+  width: 100%;
+  height: calc(100% - 60px);
+  border: none;
+  border-radius: 15px;
+  background: white;
+}
+
+.start-menu {
+  position: absolute;
+  bottom: 85px;
+  left: 15px;
+  width: 260px;
+  background: rgba(15,23,42,0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 20px;
+  display: none;
+  z-index: 20;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.start-menu h2 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.menu-item {
+  padding: 14px;
+  border-radius: 14px;
+  color: white;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.notes {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  border-radius: 15px;
+  padding: 15px;
+  resize: none;
+  outline: none;
+  font-size: 15px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="wallpaper"></div><div class="icons">
+  <div class="icon" onclick="openWindow('browserWindow')">
+    <div class="icon-img">🌐</div>
+    <span>Navegador</span>
+  </div>
+
+  <div class="icon" onclick="openWindow('notesWindow')">
+    <div class="icon-img">📝</div>
+    <span>Notas</span>
+  </div>
+
+  <div class="icon" onclick="openWindow('aboutWindow')">
+    <div class="icon-img">💻</div>
+    <span>PC</span>
+  </div>
+
+  <div class="icon" onclick="changeWallpaper()">
+    <div class="icon-img">🎨</div>
+    <span>Tema</span>
+  </div>
+</div>
+
+<div class="start-menu" id="startMenu">
+  <h2>Launcher</h2>
+
+  <div class="menu-item" onclick="openWindow('browserWindow')">
+    🌐 Abrir Navegador
+  </div>
+
+  <div class="menu-item" onclick="openWindow('notesWindow')">
+    📝 Abrir Notas
+  </div>
+
+  <div class="menu-item" onclick="openWindow('systemWindow')">
+    ⚙️ Sistemas
+  </div>
+</div>
+
+<div class="window" id="browserWindow">
+  <div class="window-header">
+    <h3>Navegador</h3>
+    <div class="close-btn" onclick="closeWindow('browserWindow')">X</div>
+  </div>
+
+  <div class="window-content">
+    <div class="browser-bar">
+      <input type="text" id="urlInput" placeholder="Digite um site ou pesquise algo..." />
+      <button onclick="openSite()">Pesquisar</button>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
+      <button onclick="quickSite('https://google.com')" style="padding:10px;border:none;border-radius:12px;background:#2563eb;color:white;">Google</button>
+
+      <button onclick="quickSite('https://youtube.com')" style="padding:10px;border:none;border-radius:12px;background:#dc2626;color:white;">YouTube</button>
+
+      <button onclick="quickSite('https://wikipedia.org')" style="padding:10px;border:none;border-radius:12px;background:#16a34a;color:white;">Wikipedia</button>
+
+      <button onclick="quickSite('https://github.com')" style="padding:10px;border:none;border-radius:12px;background:#7c3aed;color:white;">GitHub</button>
+    </div>
+
+    <iframe id="browserFrame" src="https://example.com"></iframe>
+  </div>
+</div>
+
+<div class="window" id="notesWindow">
+  <div class="window-header">
+    <h3>Notas</h3>
+    <div class="close-btn" onclick="closeWindow('notesWindow')">X</div>
+  </div>
+
+  <div class="window-content">
+    <textarea class="notes" placeholder="Escreva algo..."></textarea>
+  </div>
+</div>
+
+<div class="window" id="systemWindow">
+  <div class="window-header">
+    <h3>Central de Sistemas</h3>
+    <div class="close-btn" onclick="closeWindow('systemWindow')">X</div>
+  </div>
+
+  <div class="window-content">
+    <h1 style="margin-bottom:20px;">💻 Sistemas Virtuais</h1>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;">
+      <div onclick="setSystem('windows')" style="padding:20px;border-radius:20px;background:rgba(255,255,255,0.08);cursor:pointer;">
+        <h2>🪟 Windows</h2>
+        <p>Sistema moderno azul</p>
+      </div>
+
+      <div onclick="setSystem('linux')" style="padding:20px;border-radius:20px;background:rgba(255,255,255,0.08);cursor:pointer;">
+        <h2>🐧 Linux</h2>
+        <p>Visual hacker futurista</p>
+      </div>
+
+      <div onclick="setSystem('mac')" style="padding:20px;border-radius:20px;background:rgba(255,255,255,0.08);cursor:pointer;">
+        <h2>🍎 macOS</h2>
+        <p>Visual clean elegante</p>
+      </div>
+
+      <div onclick="setSystem('gaming')" style="padding:20px;border-radius:20px;background:rgba(255,255,255,0.08);cursor:pointer;">
+        <h2>🎮 Gamer OS</h2>
+        <p>RGB e neon</p>
+      </div>
+    </div>
+
+    <br>
+
+    <h2>🚀 Recursos Extras</h2>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:15px;">
+      <button onclick="boostPerformance()" style="padding:15px;border:none;border-radius:15px;background:#2563eb;color:white;font-size:16px;">⚡ Modo Turbo</button>
+
+      <button onclick="toggleDarkMode()" style="padding:15px;border:none;border-radius:15px;background:#7c3aed;color:white;font-size:16px;">🌙 Alternar Dark Mode</button>
+
+      <button onclick="fakeScan()" style="padding:15px;border:none;border-radius:15px;background:#16a34a;color:white;font-size:16px;">🛡️ Escanear Sistema</button>
+    </div>
+  </div>
+</div>
+
+<div class="window" id="aboutWindow">
+  <div class="window-header">
+    <h3>Mini PC</h3>
+    <div class="close-btn" onclick="closeWindow('aboutWindow')">X</div>
+  </div>
+
+  <div class="window-content">
+    <h1 style="margin-bottom: 15px;">Launcher de Computador Mobile</h1>
+
+    <p>
+      Esse projeto recria uma experiência parecida com um computador,
+      funcionando diretamente no navegador do celular.
+    </p>
+
+    <br>
+
+    <ul style="line-height: 2;">
+      <li>✔️ Barra de tarefas</li>
+      <li>✔️ Menu iniciar</li>
+      <li>✔️ Janelas</li>
+      <li>✔️ Navegador integrado</li>
+      <li>✔️ Sistema de notas</li>
+      <li>✔️ Troca de wallpaper</li>
+    </ul>
+  </div>
+</div>
+
+<div class="taskbar">
+  <div class="start-btn" onclick="toggleMenu()">⊞</div>
+  <div class="clock" id="clock"></div>
+</div>
+
+  </div>  <script>
+    function openWindow(id) {
+      document.getElementById(id).style.display = 'flex';
+      document.getElementById('startMenu').style.display = 'none';
+    }
+
+    function closeWindow(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('startMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      document.getElementById('clock').innerText = time;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function quickSite(site) {
+      document.getElementById('browserFrame').src = site;
+    }
+
+    function openSite() {
+      let url = document.getElementById('urlInput').value;
+
+      if(url.includes(' ')) {
+        url = 'https://www.google.com/search?q=' + encodeURIComponent(url);
+      }
+
+      else if (!url.startsWith('http')) {
+        url = 'https://' + url;
+      }
+
+      document.getElementById('browserFrame').src = url;
+    }
+
+    let wallpapers = [
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1600&auto=format&fit=crop'
+    ];
+
+    let currentWallpaper = 0;
+
+    function setSystem(type) {
+      const desktop = document.querySelector('.desktop');
+      const taskbar = document.querySelector('.taskbar');
+
+      if(type === 'windows') {
+        desktop.style.background = 'linear-gradient(135deg,#0f172a,#2563eb)';
+        taskbar.style.background = 'rgba(37,99,235,0.75)';
+      }
+
+      if(type === 'linux') {
+        desktop.style.background = 'linear-gradient(135deg,#000000,#052e16)';
+        taskbar.style.background = 'rgba(0,0,0,0.85)';
+      }
+
+      if(type === 'mac') {
+        desktop.style.background = 'linear-gradient(135deg,#1e293b,#475569)';
+        taskbar.style.background = 'rgba(255,255,255,0.15)';
+      }
+
+      if(type === 'gaming') {
+        desktop.style.background = 'linear-gradient(135deg,#3b0764,#ff00aa)';
+        taskbar.style.background = 'rgba(255,0,170,0.35)';
+      }
+
+      alert('Sistema alterado com sucesso!');
+    }
+
+    function boostPerformance() {
+      alert('🚀 Modo Turbo ativado! FPS aumentado.');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      alert('🌙 Tema alterado!');
+    }
+
+    function fakeScan() {
+      alert('🛡️ Sistema protegido! Nenhum vírus encontrado.');
+    }
+
+    function changeWallpaper() {
+      currentWallpaper++;
+
+      if (currentWallpaper >= wallpapers.length) {
+        currentWallpaper = 0;
+      }
+
+      document.querySelector('.wallpaper').style.background =
+        `url('${wallpapers[currentWallpaper]}') center/cover`;
+    }
+
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('startMenu');
+      const startBtn = document.querySelector('.start-btn');
+
+      if (!menu.contains(e.target) && !startBtn.contains(e.target)) {
+        menu.style.display = 'none';
+      }
+    });
+  </script></body>
+</html>
